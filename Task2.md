@@ -76,3 +76,15 @@ Ami az érdekes ezzel a hibával kapcsolatban, hogy a kód így néz ki:
 A QDateTime specifikációja szerint, ha nem ad meg harmadik paramétert a konstruktorban, akkor alapból LocalTime-ra állítódik a QTimeZone -> már eleve 8 óra 9 perccel állítja be és arra is ellenőriz, de ellenpárnak be van égetve a 12 óra. Ha a fölötte lévő módszerrel beleszámítjuk az ellenőrzésbe a LocalTime szerintit, így:
     `Pillow::HttpProtocol::Dates::getHttpDate(QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0))))`
 akkor újrafordítva a tesztet, már nem hibás. Így elmondható, hogy nem a program hibás, hanem a teszt (ezt nevezhetjük test smell-nek?).
+
+A tesztekhez a Qt Qtest keretrendszerét használja.
+
+A tesztek több nagyobb csoportra oszthatóak:
+* A HTTP csatlakozás tesztelése
+** Különböző típusú socket-ek ellenőrzése (Tcp, Ssl, Local)
+** Buffer ellenőrzése
+* A HTTP, HTTPS és Local szerver ellenőrzése
+* A HTTP kérés-kezelők ellenőrzése
+* Teszteli, hogy a HTTP kéréseket helyesen készíti-e el és, hogy a válaszokat helyesen értelmezi-e
+* Teszteli a HTTP klienst (ez a legtöbb tesztesetből álló teszt)
+* és még néhány egyebet:)
