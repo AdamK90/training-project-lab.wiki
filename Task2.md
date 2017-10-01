@@ -81,8 +81,8 @@ A tesztekhez a Qt Qtest keretrendszerét használja.
 
 A tesztek több nagyobb csoportra oszthatóak:
 * A HTTP csatlakozás tesztelése
-** Különböző típusú socket-ek ellenőrzése (Tcp, Ssl, Local)
-** Buffer ellenőrzése
+    * Különböző típusú socket-ek ellenőrzése (Tcp, Ssl, Local)
+    * Buffer ellenőrzése
 * A HTTP, HTTPS és Local szerver ellenőrzése
 * A HTTP kérés-kezelők ellenőrzése
 * Teszteli, hogy a HTTP kéréseket helyesen készíti-e el és, hogy a válaszokat helyesen értelmezi-e
