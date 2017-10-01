@@ -1,4 +1,4 @@
-Üdv a témalabor wiki oldalamon!
+# Üdv a témalabor wiki oldalamon!
 
 Az alábbi listában találhatóak az elvégzett/elvégzendő feladatok:
 
