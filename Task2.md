@@ -45,3 +45,30 @@ Az összes teszt sikeresen lefutott, kivéve egyet:  (és kettpt, ami skippelve 
     QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Content-Type" : "some/type"
     QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Set-Cookie": "ChocolateCookie=Very Delicious"
     FAIL!  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers() Compared values are not the same`
+
+Ami az érdekes ezzel a hibával kapcsolatban, hogy a kód így néz ki:
+
+    server.receivedConnections.last()->writeResponse(
+	    				302,
+	    				Pillow::HttpHeaderCollection()
+	    				<< Pillow::HttpHeader("Location", "http://example.org")
+	    				<< Pillow::HttpHeader("Content-Type", "some/type")
+	    				<< Pillow::HttpHeader("Last-Modified", 
+    Pillow::HttpProtocol::Dates::getHttpDate(QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0))))
+	    				<< Pillow::HttpHeader("Set-Cookie", "ChocolateCookie=Very Delicious")
+	    				, "Hello!");
+    
+	    	QVERIFY(waitForSignal(r, SIGNAL(finished())));
+	    	QCOMPARE(r->readAll(), QByteArray("Hello!"));
+	    	QCOMPARE(r->rawHeaderPairs(), Pillow::HttpHeaderCollection()
+	    			 << Pillow::HttpHeader("Location", "http://example.org")
+	    			 << Pillow::HttpHeader("Last-Modified", "Mon, 30 Apr 2012 12:09:00 GMT")
+	    			 << Pillow::HttpHeader("Content-Length", "6")
+	    			 << Pillow::HttpHeader("Content-Type", "some/type")
+	    			 << Pillow::HttpHeader("Set-Cookie", "ChocolateCookie=Very Delicious")
+	    			 );
+    
+	    	QCOMPARE(r->attribute(QNetworkRequest::RedirectionTargetAttribute).toUrl(), QUrl("http://example.org"));
+	    	QCOMPARE(r->header(QNetworkRequest::ContentTypeHeader).toByteArray(), QByteArray("some/type"));
+	    	QCOMPARE(r->header(QNetworkRequest::ContentLengthHeader).toInt(), 6);
+	    	QCOMPARE(r->header(QNetworkRequest::LastModifiedHeader).toDateTime(), QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0)));
