@@ -29,5 +29,4 @@ Majd jött a tests futtatható állomány indítása, aminél panaszkodott, hogy
 Így a tesztek futása is megkezdődött.
 
 ## Tesztek futtatása
-
-
+Az összes teszt sikeresen lefutott, kivéve egyet:  (és kettpt, ami skippelve lett, mert a Zlib támogatás nincs bekapcsolva -> a config.pri-ben ki kellene venni a kommentet, hogy belefordítsa a Zlib támogatást a pillow-ba, akkor ki lehetne értékelni ezeket az eseteket is) egy helyen a header-öknek meg kellett volna egyezniük, de nem egyeztek meg (a dátum nem stimmelt, csúszott pár órát).
