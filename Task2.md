@@ -1,1 +1,1 @@
-#Task 2 - A pillow webszerver tesztelése
+# Task 2 - A pillow webszerver tesztelése
