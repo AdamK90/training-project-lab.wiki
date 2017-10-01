@@ -16,7 +16,7 @@ Az OS X-en a qmake alapból a clang-ot preferálja, ezért egy kapcsolóval rá 
 
 Ez még nem volt elég, mert a std névtérben nem talált pár dolgot, mint utólag kiderült, az elavult libstdc++-t használta libc++ helyett, ezért a config.pri-hez az alábbi sort hozzáfűztem:
 
-QMAKE_CXXFLAGS += --stdlib=libc++
+`QMAKE_CXXFLAGS += --stdlib=libc++`
 
 majd töröltem a .qmake.stash-t és a Makefile-t és újrafuttattam a qmake-et.
 
@@ -29,4 +29,18 @@ Majd jött a tests futtatható állomány indítása, aminél panaszkodott, hogy
 Így a tesztek futása is megkezdődött.
 
 ## Tesztek futtatása
-Az összes teszt sikeresen lefutott, kivéve egyet:  (és kettpt, ami skippelve lett, mert a Zlib támogatás nincs bekapcsolva -> a config.pri-ben ki kellene venni a kommentet, hogy belefordítsa a Zlib támogatást a pillow-ba, akkor ki lehetne értékelni ezeket az eseteket is) egy helyen a header-öknek meg kellett volna egyezniük, de nem egyeztek meg (a dátum nem stimmelt, csúszott pár órát).
+Az összes teszt sikeresen lefutott, kivéve egyet:  (és kettpt, ami skippelve lett, mert a Zlib támogatás nincs bekapcsolva -> a config.pri-ben ki kellene venni a kommentet, hogy belefordítsa a Zlib támogatást a pillow-ba, akkor ki lehetne értékelni ezeket az eseteket is) egy helyen a header-öknek meg kellett volna egyezniük, de nem egyeztek meg (a dátum nem stimmelt, csúszott 6 órát):
+`QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers() Headers do not match
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()   Actual: 5
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Location" : "http://example.org"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Last-Modified" : "Mon, 30 Apr 2012 06:09:00 GMT"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Content-Length" : "6"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Content-Type" : "some/type"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Set-Cookie" : "ChocolateCookie=Very Delicious"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()   Expected: 5
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Location" : "http://example.org"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Last-Modified" : "Mon, 30 Apr 2012 12:09:00 GMT"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Content-Length" : "6"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Content-Type" : "some/type"
+QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()      "Set-Cookie" : "ChocolateCookie=Very Delicious"
+FAIL!  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers() Compared values are not the same`
