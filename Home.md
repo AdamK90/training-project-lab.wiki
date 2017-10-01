@@ -2,4 +2,4 @@
 
 Az alábbi listában találhatóak az elvégzett/elvégzendő feladatok:
 
-* [Task 2: A Pillow webszerver tesztelése](/AdamK90/training-project-lab/wiki/Task2)
+* [Task 2 - A Pillow webszerver tesztelése](/AdamK90/training-project-lab/wiki/Task2)
