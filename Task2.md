@@ -74,5 +74,5 @@ Ami az érdekes ezzel a hibával kapcsolatban, hogy a kód így néz ki:
 	    	QCOMPARE(r->header(QNetworkRequest::LastModifiedHeader).toDateTime(), QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0)));
 
 A QDateTime specifikációja szerint, ha nem ad meg harmadik paramétert a konstruktorban, akkor alapból LocalTime-ra állítódik a QTimeZone -> már eleve 8 óra 9 perccel állítja be és arra is ellenőriz, de ellenpárnak be van égetve a 12 óra. Ha a fölötte lévő módszerrel beleszámítjuk az ellenőrzésbe a LocalTime szerintit, így:
-    Pillow::HttpProtocol::Dates::getHttpDate(QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0))))
+    `Pillow::HttpProtocol::Dates::getHttpDate(QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0))))`
 akkor újrafordítva a tesztet, már nem hibás. Így elmondható, hogy nem a program hibás, hanem a teszt (ezt nevezhetjük test smell-nek?).
