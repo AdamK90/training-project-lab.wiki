@@ -29,7 +29,7 @@ Majd jött a tests futtatható állomány indítása, aminél panaszkodott, hogy
 Így a tesztek futása is megkezdődött.
 
 ## Tesztek futtatása
-Az összes teszt sikeresen lefutott, kivéve egyet:  (és kettpt, ami skippelve lett, mert a Zlib támogatás nincs bekapcsolva -> a config.pri-ben ki kellene venni a kommentet, hogy belefordítsa a Zlib támogatást a pillow-ba, akkor ki lehetne értékelni ezeket az eseteket is) egy helyen a header-öknek meg kellett volna egyezniük, de nem egyeztek meg (a dátum nem stimmelt, csúszott 6 órát):
+Az összes teszt sikeresen lefutott, kivéve egyet:  (és kettőt, ami skippelve lett, mert a Zlib támogatás nincs bekapcsolva -> a config.pri-ben ki kellene venni a kommentet, hogy belefordítsa a Zlib támogatást a pillow-ba, akkor ki lehetne értékelni ezeket az eseteket is) egy helyen a header-öknek meg kellett volna egyezniük, de nem egyeztek meg (a dátum nem stimmelt, csúszott 6 órát):
 
     QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers() Headers do not match
     QWARN  : NetworkAccessManagerTest::should_set_cooked_headers_from_received_headers()   Actual: 5
@@ -77,6 +77,8 @@ A QDateTime specifikációja szerint, ha nem ad meg harmadik paramétert a konst
     `Pillow::HttpProtocol::Dates::getHttpDate(QDateTime(QDate(2012, 4, 30), QTime(8, 9, 0))))`
 akkor újrafordítva a tesztet, már nem hibás. Így elmondható, hogy nem a program hibás, hanem a teszt (ezt nevezhetjük test smell-nek?).
 
+Végül belefordítottam a Zlib támogatást is, így a két skippelt teszteset is sikeresen lefutott.
+
 A tesztekhez a Qt Qtest keretrendszerét használja.
 
 A tesztek több nagyobb csoportra oszthatóak:
@@ -88,3 +90,12 @@ A tesztek több nagyobb csoportra oszthatóak:
 * Teszteli, hogy a HTTP kéréseket helyesen készíti-e el és, hogy a válaszokat helyesen értelmezi-e
 * Teszteli a HTTP klienst (ez a legtöbb tesztesetből álló teszt)
 * és még néhány egyebet:)
+
+##Vélemények
+Összességében elég sokrétűnek és kimerítőnek tűnik a tesztelés, viszont épp ezért, mert a tesztek is többezer sorosak, jó lenne, ha jobban dokumentálnák, hogy mi az egyes tesztesetek célja, hogyan működik, stb. (jelenleg egyáltalán nincs dokumentálva, ami van komment, az nem igazán segít semmit). A teszt lefutása során jó lenne egy összesítő a végére, hogy hány tesztből hány sikerült, külön felsorolni azokat, amik nem sikerültek... (kézzel scrollozgatni és nézegetni nem túl kellemes és könnyen át is lehet siklani valami felett).
+Ami a mintákat illeti:
+* A HTTP kérés-kezelőknél mock handler-öket használ, hogy a közös tesztekhez (van külön Fixed handler, 404 handler, stb.) ne kelljen minden leszármazott típushoz tesztesetet írni (hogy ez így mennyire megbízható, azt nem tudom).
+* A tesztek nagyrészt Four-Phase-szerű, mert az Exercise és a Verify rész néhol összemosódik, de a Qtest keretrendszer miatt van init rész (sokszor az init-ben is ellenőriz, de csak azért, hogy "tisztán" indul-e az új teszteset) és cleanup is.
+* A Qtest framework asszercióit használja ellenőrzésre (Test Assertion)
+* Assertion Message -> ez csak részben teljesül, a Qtest a meghívott metódusok nevét írja ki, azok eléggé bőbeszédűen vannak elnevezve
+* Test Method -> a Qtest framework így működik (ahogy eddig látom)
