@@ -1,3 +1,5 @@
-Welcome to the training-project-lab wiki!
+Üdv a témalabor wiki oldalamon!
 
-[A tesztelese](/Task2)
+Az alábbi listában találhatóak az elvégzett/elvégzendő feladatok:
+
+*[Task 2: A Pillow webszerver tesztelése](/AdamK90/training-project-lab/wiki/Task2)
