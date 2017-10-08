@@ -7,6 +7,10 @@ Lényegében a fordításkor meg kellett adni kapcsolókat a gcc-nek, ami metain
 ![LCOV Summary](https://github.com/AdamK90/training-project-lab/blob/master/gcov_pillow_summary.png)
 Ahogy a képen is látszik, elég jó a lefedettség (a header file-oknál nem annyira, de ott többnyire csak akkor fut le sor, ha helyben van definiálva függvény), viszont, mint ebből kiderült, egy osztályt egy az egyben kihagytak: a QtScript handler-t.
 
+## Vélemény
+A gcov nem veszi figyelembe a függvények fejléceit, a konstansokat és értelemszerűen a kommenteket sem. Az alábbi képen látható, hogy a fehér sorok azok, amik nem "futottak", a kékek, amik értelmezettek és futottak (előttük, hogy hányszor), a pirosak pedig, amik értelmezettek és ne mfutottak (előttük nyilván 0):
+
+
 ## Saját tesztek a lefedettség javításához
 TODO
 
