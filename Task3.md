@@ -1,7 +1,13 @@
 # A projekt kódlefedettség vizsgálata
 ## A módszer
 A kódlefedettség vizsgálathoz a gcov, lcov párost használtam. Segítséget és leírást az alábbi oldalon találtam: https://asmaloney.com/2017/01/code/code-coverage-of-unit-tests-using-qt-5-on-macos/
+Lényegében a fordításkor meg kellett adni kapcsolókat a gcc-nek, ami metainformációkat helyez el fordításkor. Futtatáskor pedig megjelennek külön fájlokban a lefedettségi információk, amiket az lcov feldolgoz és html generátor által értelmezhető tartalmat állít elő (amit aztán meg lehet nézni böngészőben, ennek az első oldalát - az összesítést - mutatja az Eredmény szekcióban található kép).
 
 ## Eredmény
 ![LCOV Summary](https://github.com/AdamK90/training-project-lab/blob/master/gcov_pillow_summary.png)
+Ahogy a képen is látszik, elég jó a lefedettség (a header file-oknál nem annyira, de ott többnyire csak akkor fut le sor, ha helyben van definiálva függvény), viszont, mint ebből kiderült, egy osztályt egy az egyben kihagytak: a QtScript handler-t.
+
+## Saját tesztek a lefedettség javításához
+TODO
+
 
