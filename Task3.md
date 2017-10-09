@@ -10,7 +10,7 @@ Ahogy a képen is látszik, elég jó a lefedettség (a header file-oknál nem a
 ## Vélemény
 A gcov nem veszi figyelembe a függvények fejléceit, a konstansokat és értelemszerűen a kommenteket sem. Az alábbi képen látható, hogy a fehér sorok azok, amik nem "futottak", a kékek, amik értelmezettek és futottak (előttük, hogy hányszor), a pirosak pedig, amik értelmezettek és nem futottak (előttük nyilván 0):
 ![LCOV - Pillow lines 1](https://github.com/AdamK90/training-project-lab/blob/master/gcov_pillow_lines_1.png)
-Pedig a tesztelés szempontjából nyilván fontos, hogy egyszerre csak az egyik eset tud érvényesülni (érdemes Qt4-gyel és Qt5-tel is tesztelni).
+A preprocesszornak szánt utasítások sem futnak futás közben (ezért preprocesszor), így a lefedettségvizsgálat ezeket az eseteket sem tudja megvizsgálni. Pedig a tesztelés szempontjából nyilván fontos, hogy egyszerre csak az egyik eset tud érvényesülni (érdemes Qt4-gyel és Qt5-tel is tesztelni).
 
 ## Saját tesztek a lefedettség javításához
 TODO
