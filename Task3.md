@@ -13,6 +13,27 @@ A gcov nem veszi figyelembe a függvények fejléceit, a konstansokat és értel
 A preprocesszornak szánt utasítások sem futnak futás közben (ezért preprocesszor), így a lefedettségvizsgálat ezeket az eseteket sem tudja megvizsgálni. Pedig a tesztelés szempontjából nyilván fontos, hogy egyszerre csak az egyik eset tud érvényesülni (érdemes Qt4-gyel és Qt5-tel is tesztelni).
 
 ## Saját tesztek a lefedettség javításához
-TODO
+### Kitérő - A szerver futtatása
+Gondoltam, mielőtt saját tesztet írok, kipróbálom élesben is a projektet (miért nem ezzel kezdtem?), hogy jobban megérthessem a működését. Ez egyébként ahhoz képest, hogy utólag mennyire egyértelműnek és egyszerűnek tűnik, rengeteg időmet elvette, ezért itt dokumentálom is.
+Először is, meg kellett ismerkednem a Qt signal/slot mechanizmusának alapvető működésével. Ez röviden úgy működik, hogy a signal-lal jelzett metódusokat lehet "emit"-elni és slotok segítségével reagálni rájuk, amikor feldolgozásra kerültek az event loop-ban. A feliratkozáshoz meg kell adni, hogy melyik objektum melyik signal-ját szeretnénk melyik objektum melyik slot-jára rákötni (lesz rá példa).
+
+Tehát készítettem egy teszt szervert, aminek a forráskódja az alábbi (a kód egy része a pillow projekt README.MD-jéből származik)
+```C++
+#include "HttpHandler.h"
+#include "HttpServer.h"
+#include <QtCore>
+
+using namespace Pillow;
+class HttpConnection;
+
+int main(int argc, char *argv[]) {
+  QCoreApplication app(argc, argv);
+  HttpServer* server = new HttpServer(QHostAddress(QHostAddress::LocalHost), 4567); 
+  HttpHandlerFile* handler = new HttpHandlerFile("/Users/macintosh/School/Formalis/Teszteles/pillow/mytest/public");
+  QObject::connect(server, SIGNAL(requestReady(Pillow::HttpConnection*)),
+        handler, SLOT(handleRequest(Pillow::HttpConnection*)));
+  return app.exec();
+}
+```
 
 
