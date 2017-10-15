@@ -17,23 +17,59 @@ A preprocesszornak szánt utasítások sem futnak futás közben (ezért preproc
 Gondoltam, mielőtt saját tesztet írok, kipróbálom élesben is a projektet (miért nem ezzel kezdtem?), hogy jobban megérthessem a működését. Ez egyébként ahhoz képest, hogy utólag mennyire egyértelműnek és egyszerűnek tűnik, rengeteg időmet elvette, ezért itt dokumentálom is.
 Először is, meg kellett ismerkednem a Qt signal/slot mechanizmusának alapvető működésével. Ez röviden úgy működik, hogy a signal-lal jelzett metódusokat lehet "emit"-elni és slotok segítségével reagálni rájuk, amikor feldolgozásra kerültek az event loop-ban. A feliratkozáshoz meg kell adni, hogy melyik objektum melyik signal-ját szeretnénk melyik objektum melyik slot-jára rákötni (lesz rá példa).
 
-Tehát készítettem egy teszt szervert, aminek a forráskódja az alábbi (a kód egy része a pillow projekt README.MD-jéből származik)
+Tehát készítettem egy teszt szervert, aminek a forráskódja az alábbi (a kód egy része a pillow projekt README.MD-jéből származik):
 ```C++
 #include "HttpHandler.h"
 #include "HttpServer.h"
 #include <QtCore>
 
 using namespace Pillow;
-class HttpConnection;
 
 int main(int argc, char *argv[]) {
   QCoreApplication app(argc, argv);
-  HttpServer* server = new HttpServer(QHostAddress(QHostAddress::LocalHost), 4567); 
-  HttpHandlerFile* handler = new HttpHandlerFile("/Users/macintosh/School/Formalis/Teszteles/pillow/mytest/public");
+  HttpServer* server = new HttpServer(QHostAddress(QHostAddress::LocalHost), 4567);
+  HttpHandlerStack* handler = new HttpHandlerStack(server); 
+    new HttpHandlerFile("/mytest/public", handler);
+    new HttpHandler404(handler);
   QObject::connect(server, SIGNAL(requestReady(Pillow::HttpConnection*)),
         handler, SLOT(handleRequest(Pillow::HttpConnection*)));
   return app.exec();
 }
 ```
+
+Lényegében létrehozok egy szervert a localhost 4567-es portjára, valamint egy handler stack-et. A handler stack két handler-ből áll: az egyik a megadott elérési úton lévő mappában lévő fájlokat szolgálja ki, a másik pedig, ha érvénytelen kérés érkezik, akkor 404-et ad vissza.
+
+```C++
+QObject::connect(server, SIGNAL(requestReady(Pillow::HttpConnection*)),
+        handler, SLOT(handleRequest(Pillow::HttpConnection*)));
+```
+Ez a sor felelős a signal-slot összekapcsolásért: ha egy kérést sikeresen fogad a szerver, akkor azt lekezelteti a handler-rel.
+
+Az egésznek van egy kerete:
+
+```C++
+QCoreApplication app(argc, argv);
+...
+return app.exec();
+```
+A QCoreApplication létrehozása szükséges, hogy legyen event loop és ez el is kezd pörögni akkor, amikor meghívjuk az exec függvényét.
+
+A fordításhoz szükséges írni egy .pro fájlt, ami a qmake-nek mondja meg, hogy hogyan készítse el a Makefile-t. Ez így nézett ki nálam:
+```
+TARGET = mytestserver
+INCLUDEPATH += . ../pillowcore
+QT += network
+SOURCES += mytestserver.cpp
+LIBS += -L../lib -lpillowcore
+CONFIG += c++11
+```
+Itt ami fontos, hogy az INCLUDEPATH-ban meg kell adni a pillowcore header-jeinek forrását a LIBS-ben pedig, hogy hol találhatóak a pillowcore dynamic library-k és, hogy milyen néven keresse.
+Ha ez meg van, akkor csak ki kell adni a """qmake""", majd utána a """make""" parancsot és le is fordul. Indítás után pedig már figyel is a szerver (csináltam a /mytest/public mappába egy index.html-t):
+
+![Pillow Server Success](https://github.com/AdamK90/training-project-lab/blob/master/pillow_server_success.png)
+
+Ha pedig olyan fájlt próbálok elérni, ami nincs, akkor jön is a 404:
+
+![Pillow Server 404](https://github.com/AdamK90/training-project-lab/blob/master/pillow_server_404.png)
 
 
