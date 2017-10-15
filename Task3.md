@@ -72,4 +72,27 @@ Ha pedig olyan fájlt próbálok elérni, ami nincs, akkor jön is a 404:
 
 ![Pillow Server 404](https://github.com/AdamK90/training-project-lab/blob/master/pillow_server_404.png)
 
+### A saját tesztek
+Bár azt írtam, hogy a tesztek lefedettsége elég jó (azt is figyelembevéve, hogy ahol esetleg nem, ott többnyire konstruktorok nem voltak meghívva, egy-két warningos ág nem futott le), azért próbáltam néhány helyen növelni a lefedettséget. Az első ilyen teszt azt hivatott ellenőrizni, hogy mi történik akkor, ha a HttpHandlerFile-t valaki rossz útvonallal hívja meg:
+
+```C++
+void HttpHandlerFileTest::testIllegalPath() {
+	HttpHandlerFile handler1{testPath + "/notexits"}; //not exists
+	QVERIFY(handler1.publicPath().isEmpty());
+	QString legalPath(testPath + "/first");
+	QVERIFY(!handler1.handleRequest(createGetRequest(legalPath.toLocal8Bit())));
+	HttpHandlerFile handler3{testPath + "/../HttpHandleFileTest"}; //exists, but trying to request manipulated path
+																			//with ".." as it refers to the previous directory
+																			//"...HttpHandlerFileTest/../HttpHandlerFileTest" would be valid
+																			//but considered illegal!
+	QVERIFY(handler3.publicPath().isEmpty());
+	QVERIFY(!handler3.handleRequest(createGetRequest("/first")));
+	HttpHandlerFile handler2{testPath + "/first"}; //exists, but not directory
+	QVERIFY(handler2.publicPath().isEmpty());
+	QVERIFY(!handler2.handleRequest(createGetRequest("")));
+}
+```
+
+Először megpróbálunk egy olyan útvonalat adni neki, ami szimplán nem létezik, majd egy olyat, ami akár létezhetne is, ha pl. shell-be pötyögnénk be az elérési utat, de nem megengedett a "." és a ".." használata (még jobb lenne a teszt, ha olyan fájlt hoznánk létre, ami csak egy link egy másikra, ami másik elérési útvonalon van, ilyenkor sem szabadna működnie, de nincs "." vagy ".." használva), végül pedig egy olyat, ami létezik, de nem könyvtár. Elvileg az utóbbit sem szabadna elfogadnia. Az eredmény pedig itt látható:
+![Pillow First Test](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_first.png)
 
