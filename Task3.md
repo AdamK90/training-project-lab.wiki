@@ -121,6 +121,27 @@ void HttpHandlerFileTest::testBiggerBufferSize() {
 ```
 
 A testPath/large egy korábban létrehozott adatfájl, ami 16\*1024\*1024 db kötőjelet tartalmaz. Ezt próbáljuk átküldeni először 256-os buffermérettel, majd 16\*1024\*1024\*2-essel. A 256-osnál, bár sikerült átállítani, de a konkrét kéréskor a HttpHandlerFileTransfer korrigálni fogja 512-re, mert az a legkisebb méret. Kicsit furcsálom, hogy teteje viszont nincs, a 32 megás bufferméretet simán elfogadta. Eredmény:
-![Pillow First Test](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_second.png)
+![Pillow First Second](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_second.png)
+
+Végül ugyanitt a HttpHandleFile-nál tesztelem, hogy működik-e az ETag cache-elés:
+```C++
+void HttpHandlerFileTest::testEtag() {
+	QByteArray smallData(256, '-');
+	{ QFile f(testPath + "/small"); f.open(QIODevice::WriteOnly); f.write(smallData); f.flush(); f.close(); }
+	QCryptographicHash md5sum(QCryptographicHash::Md5);
+	md5sum.addData(smallData);
+	QByteArray etag = md5sum.result().toHex();
+	HttpHandlerFile handler(testPath);
+	QVERIFY(handler.handleRequest(createEtagRequest("GET", "/small", QByteArray(), "1.0", etag)));
+	QVERIFY(response.startsWith("HTTP/1.0 304 Not Modified"));
+}
+```
+Ehhez a createRequest mintájára írtam egy createEtagRequest segédmetódust, ami annyiban különbözik az előbbitől, hogy hozzáfűzi az "If-None-Match" nevű header-t és értékként odaadja neki a kapott etag-ot. A /small path-on készül egy 256 db kötőjelet tartalmazo adatfájl és elkészítjük ennek az md5sum-ját is, amit majd etag-ként használunk. A kérés pedig úgy működik, hogy mielőtt elküldi a fájl tartalmát a kliensnek, a szerver is néz a fájlon egy md5sum-ot és, ha megegyezik a header-ben kapottal (nem módosult azóta), akkor nem küldi át újra a fájlt, hanem csak egy 304-et.
+A teszt kimenetele (sikeres):
+![Pillow First Third](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_third.png)
+
+Ezzel sikerült egy kicsit javítani a HttpHandler.cpp fedettségén, egészen pontosan +1 függvény és +9 sor került bejárásra:) 
+![LCOV Summary 2](https://github.com/AdamK90/training-project-lab/blob/master/gcov_pillow_summary2.png)
+
 
 
