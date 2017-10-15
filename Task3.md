@@ -120,7 +120,7 @@ void HttpHandlerFileTest::testBiggerBufferSize() {
 }
 ```
 
-A testPath/large egy korábban létrehozott adatfájl, ami 16*1024*1024 db kötőjelet tartalmaz. Ezt próbáljuk átküldeni először 256-os buffermérettel, majd 16*1024*1024*2-essel. A 256-osnál, bár sikerült átállítani, de a konkrét kéréskor a HttpHandlerFileTransfer korrigálni fogja 512-re, mert az a legkisebb méret. Kicsit furcsálom, hogy teteje viszont nincs, a 32 megás bufferméretet simán elfogadta. Eredmény:
+A testPath/large egy korábban létrehozott adatfájl, ami 16\*1024\*1024 db kötőjelet tartalmaz. Ezt próbáljuk átküldeni először 256-os buffermérettel, majd 16\*1024\*1024\*2-essel. A 256-osnál, bár sikerült átállítani, de a konkrét kéréskor a HttpHandlerFileTransfer korrigálni fogja 512-re, mert az a legkisebb méret. Kicsit furcsálom, hogy teteje viszont nincs, a 32 megás bufferméretet simán elfogadta. Eredmény:
 ![Pillow First Test](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_second.png)
 
 
