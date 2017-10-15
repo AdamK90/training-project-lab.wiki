@@ -81,18 +81,46 @@ void HttpHandlerFileTest::testIllegalPath() {
 	QVERIFY(handler1.publicPath().isEmpty());
 	QString legalPath(testPath + "/first");
 	QVERIFY(!handler1.handleRequest(createGetRequest(legalPath.toLocal8Bit())));
-	HttpHandlerFile handler3{testPath + "/../HttpHandleFileTest"};//exists, but trying to request manipulated path															
-                                                                      //with ".." as it refers to the previous directory										
-                                                                      //"...HttpHandlerFileTest/../HttpHandlerFileTest" would be valid
-                                                                      //but considered illegal!
-	QVERIFY(handler3.publicPath().isEmpty());
-	QVERIFY(!handler3.handleRequest(createGetRequest("/first")));
+	HttpHandlerFile handler3{testPath}; //exists
+	QVERIFY(!handler3.publicPath().isEmpty());
+	QVERIFY(!handler3.handleRequest(createGetRequest("/../HttpHandleFileTest/first"))); // illegal ".." manipulation
 	HttpHandlerFile handler2{testPath + "/first"}; //exists, but not directory
 	QVERIFY(handler2.publicPath().isEmpty());
 	QVERIFY(!handler2.handleRequest(createGetRequest("")));
 }
 ```
 
-Először megpróbálunk egy olyan útvonalat adni neki, ami szimplán nem létezik, majd egy olyat, ami akár létezhetne is, ha pl. shell-be pötyögnénk be az elérési utat, de nem megengedett a "." és a ".." használata (még jobb lenne a teszt, ha olyan fájlt hoznánk létre, ami csak egy link egy másikra, ami másik elérési útvonalon van, ilyenkor sem szabadna működnie, de nincs "." vagy ".." használva), végül pedig egy olyat, ami létezik, de nem könyvtár. Elvileg az utóbbit sem szabadna elfogadnia. Az eredmény pedig itt látható:
+Először megpróbálunk egy olyan útvonalat adni neki, ami szimplán nem létezik, majd egy olyat, ami létezik, de a lekérésnél nem megengedett a "." és a ".." használata (még jobb lenne a teszt, ha olyan fájlt hoznánk létre, ami csak egy link egy másikra, ami másik elérési útvonalon van, ilyenkor sem szabadna működnie, de nincs "." vagy ".." használva), végül pedig egy olyat, ami létezik, de nem könyvtár. Elvileg az utóbbit sem szabadna elfogadnia. Az eredmény pedig itt látható:
 ![Pillow First Test](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_first.png)
+Tehát mindennek megfelelt, viszont az utolsó előtti QVERIFY-nál elszállt, mert attól függetlenül, hogy hibás a megadott útvonal (nem könyvtár), beteszi. Nekem kétséges, hogy itt ez az elvárt viselkedés.
+
+Következő tesztek szintén a HttpHandleFile-ra vonatkoznak, méghozzá teszteltem különböző buffer méretekkel a küldést:
+
+```C++
+void HttpHandlerFileTest::testSmallerBufferSize() {
+	HttpHandlerFile handler(testPath);
+	handler.setBufferSize(256);
+	QCOMPARE(handler.bufferSize(), 256);
+	QVERIFY(handler.handleRequest(createGetRequest("/large")));
+	response.clear();
+	while (response.isEmpty())
+		QCoreApplication::processEvents();
+	QVERIFY(response.size() > 16 * 1024 * 1024);
+	QVERIFY(response.startsWith("HTTP/1.0 200 OK"));
+	QVERIFY(response.endsWith(QByteArray(16 * 1024 * 1024, '-')));
+}
+
+void HttpHandlerFileTest::testBiggerBufferSize() {
+	HttpHandlerFile handler(testPath);
+	handler.setBufferSize(16*1024*1024*2);
+	QVERIFY(handler.handleRequest(createGetRequest("/large")));
+	QVERIFY(response.size() > 16 * 1024 * 1024);
+	QVERIFY(response.startsWith("HTTP/1.0 200 OK"));
+	QVERIFY(response.endsWith(QByteArray(16 * 1024 * 1024, '-')));
+}
+```
+
+A testPath/large egy korábban létrehozott adatfájl, ami 16*1024*1024 db kötőjelet tartalmaz. Ezt próbáljuk átküldeni először 256-os buffermérettel, majd 16*1024*1024*2-essel. A 256-osnál, bár sikerült átállítani, de a konkrét kéréskor a HttpHandlerFileTransfer korrigálni fogja 512-re, mert az a legkisebb méret. Kicsit furcsálom, hogy teteje viszont nincs, a 32 megás bufferméretet simán elfogadta. Eredmény:
+![Pillow First Test](https://github.com/AdamK90/training-project-lab/blob/master/pillow_test_second.png)
+
 
