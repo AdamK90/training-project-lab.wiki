@@ -1,1 +1,1 @@
-# Task 4 - Függőség leválasztás Mock keretrendszerrel
+# Függőség leválasztás Mock keretrendszer segítségével
