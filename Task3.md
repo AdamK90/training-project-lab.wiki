@@ -83,7 +83,8 @@ void HttpHandlerFileTest::testIllegalPath() {
 	QVERIFY(!handler1.handleRequest(createGetRequest(legalPath.toLocal8Bit())));
 	HttpHandlerFile handler3{testPath + "/../HttpHandleFileTest"};//exists, but trying to request manipulated path															
                                                                       //with ".." as it refers to the previous directory										
-                                                                      //"...HttpHandlerFileTest/../HttpHandlerFileTest" would be valid					        	      //but considered illegal!
+                                                                      //"...HttpHandlerFileTest/../HttpHandlerFileTest" would be valid
+                                                                      //but considered illegal!
 	QVERIFY(handler3.publicPath().isEmpty());
 	QVERIFY(!handler3.handleRequest(createGetRequest("/first")));
 	HttpHandlerFile handler2{testPath + "/first"}; //exists, but not directory
