@@ -64,7 +64,7 @@ LIBS += -L../lib -lpillowcore
 CONFIG += c++11
 ```
 Itt ami fontos, hogy az INCLUDEPATH-ban meg kell adni a pillowcore header-jeinek forrását a LIBS-ben pedig, hogy hol találhatóak a pillowcore dynamic library-k és, hogy milyen néven keresse.
-Ha ez meg van, akkor csak ki kell adni a """qmake""", majd utána a """make""" parancsot és le is fordul. Indítás után pedig már figyel is a szerver (csináltam a /mytest/public mappába egy index.html-t):
+Ha ez meg van, akkor csak ki kell adni a `qmake`, majd utána a `make` parancsot és le is fordul. Indítás után pedig már figyel is a szerver (csináltam a /mytest/public mappába egy index.html-t):
 
 ![Pillow Server Success](https://github.com/AdamK90/training-project-lab/blob/master/pillow_server_success.png)
 
