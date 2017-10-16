@@ -91,7 +91,7 @@ A tesztek több nagyobb csoportra oszthatóak:
 * Teszteli a HTTP klienst (ez a legtöbb tesztesetből álló teszt)
 * és még néhány egyebet:)
 
-##Vélemények
+## Vélemények
 Összességében elég sokrétűnek és kimerítőnek tűnik a tesztelés, viszont épp ezért, mert a tesztek is többezer sorosak, jó lenne, ha jobban dokumentálnák, hogy mi az egyes tesztesetek célja, hogyan működik, stb. (jelenleg egyáltalán nincs dokumentálva, ami van komment, az nem igazán segít semmit). A teszt lefutása során jó lenne egy összesítő a végére, hogy hány tesztből hány sikerült, külön felsorolni azokat, amik nem sikerültek... (kézzel scrollozgatni és nézegetni nem túl kellemes és könnyen át is lehet siklani valami felett).
 Ami a mintákat illeti:
 * A HTTP kérés-kezelőknél mock handler-öket használ, hogy a közös tesztekhez (van külön Fixed handler, 404 handler, stb.) ne kelljen minden leszármazott típushoz tesztesetet írni (hogy ez így mennyire megbízható, azt nem tudom).
