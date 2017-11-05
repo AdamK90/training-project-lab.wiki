@@ -10,7 +10,7 @@ Majd ezek után a leírt módon folytatni a telepítést:
 és még a kódlefedettség vizsgálatot is el kell végezni:
     make coverage
 Ekkor létrejön egy coverage nevű könyvtár a build mappában, amibe bele van generálva az lcov kimenetének a html változata. Ezt megnyitva az alábbi eredményt kaptam:
-![GCov Jansson Summary](https://github.com/AdamK90/training-project-lab/gcov_jansson_summary.png)
+![GCov Jansson Summary](https://github.com/AdamK90/training-project-lab/blob/master/gcov_jansson_summary.png)
 Látszik, hogy jó a lefedettség, a függvények szinte 100%-os lefedettséggel rendelkeznek.
 
 ## Unit-test framework: CMocka
