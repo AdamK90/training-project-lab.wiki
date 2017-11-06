@@ -30,4 +30,43 @@ A tutorial forrásfájljait módosítottam, hogy megfeleljen a célnak. Egyrész
 A teszthez is tartozik header és el van benne készítve a wrapper függvény (__wrap előtag szimbólummal). Ezt egyébként akkor is lehet használni, ha még a függvény nincs definiálva. A forrásfájlók megtalálhatóak [itt](https://github.com/AdamK90/training-project-lab/tree/master/cmocka_test).
 
 A wrap függvény:
+```C
+char * __wrap_get_result(const char *user, const char *repository) {
+	check_expected_ptr(user);
+	check_expected_ptr(repository);
+	return mock_ptr_type(char *);
+}
+```
+Ez az a függvény, ami a request-re hív (mock-olhattam volna a request-et is egyébként), a wrapper viszont annyit csinál, hogy ellenőrzi a kapott paramétereket és visszatér egy később megadott karakterlánccal.
+
+Egy tesztfüggvény:
+```C
+static void test_successful_get_first(void **state) {
+	(void) state;
+	expect_string(__wrap_get_result, user, "AdamK90");
+	expect_string(__wrap_get_result, repository, "training-project-lab");
+
+	const char *cjson = "[{\"sha\": \"2a779ce866d8207a4706e9c54d3e0032f6ee2821\",\"commit\":{\"message\":\"Add files via upload\"}}]";
+	char *json = (char*)malloc(strlen(cjson) + 1);
+	strcpy(json, cjson);
+	will_return(__wrap_get_result, json);
+
+	int error;
+	commit_data d = get_first("AdamK90", "training-project-lab", &error);
+
+	assert_string_equal(d.sha, "2a779ce866d8207a4706e9c54d3e0032f6ee2821");
+	assert_string_equal(d.message, "Add files via upload");
+	assert_int_equal(error, 0);
+}
+```
+A függvény fejléce adottság, hogy a cmocka kezelni tudja. Az expect_string hívások ellenőrzik, hogy majd a get_result-ot jó paraméterekkel hívja-e meg a tesztelés során az a függvény, amit tesztelünk (jelen esetben a get_first van tesztelés alatt és a get_result a mock-olt). A will_return pedig megmondja, hogy mivel fog visszatérni a wrapper függvény (valójában nem a visszatérést mondja meg, ha lenne több mock() hívás a wrapperben, akkor sorban azoknak a visszatérését mondaná meg). Ide beteszek egy valid json-t és meghívom a get_first-öt a megfelelő adatokkal. Az assert-ek pedig szokás szerint ellenőrzést végeznek (az sha-nak meg kell egyeznie a json-ben megadott sha-val... error pedig 0 lesz, mivel nincs hiba).
+
+A fordításnál használni kell a gcc linkerének [wrap](ftp://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_node/ld_3.html) szolgáltatását, ami azt tudja, hogy egy megadott szimbólum, ha nem definiált, akkor keres hozzá egy __wrap_szimbólum definíciót és mindenhol helyettesíti azzal.
+
+Ez nálam nem tökéletesen működött, mert valamiért, ha a curl-ös hívást használja a get_result, akkor nem wrappelte be a fordító, ezért ki kellett kommentelnem a github_commits_mod.c-ben a definíciót és úgy működött. A fordítás a forrásokra valahogy így nézett ki:
+
+    gcc test_github_commits.c github_commits_mod.c -Wl,--wrap=get_result -lcmocka -ljansson -lcurl -o test
+
+A futtatás eredménye pedig (a fent részletezett mellett további 2 teszt van a teszt forrásban):
+![CMocka Test Results](https://github.com/AdamK90/training-project-lab/blob/master/cmocka_test_results.png)
 
