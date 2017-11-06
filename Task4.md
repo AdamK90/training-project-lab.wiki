@@ -4,11 +4,17 @@ Mivel a Klee használatához (Task5) egy C projektre volt szükségem, ezért ú
 
 ## Telepítés
 A telepítés a [dokumentáció](https://jansson.readthedocs.io/en/2.10/gettingstarted.html) alapján egyszerű volt, viszont, amiről nem ír, hogy beépítve támogatja a kódlefedettség ellenőrzést. Ehhez szükséges, hogy telepítve legyen a gcov / lcov páros és a gcc. A makefile-okat a következő módon kell legenerálni:
-     cmake -DJANSSON_COVERAGE=ON -DJANSSON_COVERALLS=ON -DCMAKE_BUILD_TYPE=Debug
+
+    cmake -DJANSSON_COVERAGE=ON -DJANSSON_COVERALLS=ON -DCMAKE_BUILD_TYPE=Debug
+
 Majd ezek után a leírt módon folytatni a telepítést:
-     make
+
+    make
+
 és még a kódlefedettség vizsgálatot is el kell végezni:
-     make coverage
+
+    make coverage
+
 Ekkor létrejön egy coverage nevű könyvtár a build mappában, amibe bele van generálva az lcov kimenetének a html változata. Ezt megnyitva az alábbi eredményt kaptam:
 ![GCov Jansson Summary](https://github.com/AdamK90/training-project-lab/blob/master/gcov_jansson_summary.png)
 Látszik, hogy jó a lefedettség, a függvények szinte 100%-os lefedettséggel rendelkeznek.
@@ -22,3 +28,6 @@ C-ben nincsenek objektumok, ezért nem objektumokat kell mock-olni, hanem függv
 ## A Mock-olás
 A tutorial forrásfájljait módosítottam, hogy megfeleljen a célnak. Egyrészt a main függvényt kivettem és annak tartalmát két részre osztottam: egy get_first és egy get_result függvényre. A get_result felel azért, hogy a megadott felhasználónév és repository kombinációhoz visszaadja a request által lekért json-t. A get_first pedig azért, hogy a visszaadott commit-ok közül kinyerje az elsőből az sha-t és a commit szövegét. Másrészt készítettem header-t hozzá, hogy a teszt forráskódjába be lehessen hívni.
 A teszthez is tartozik header és el van benne készítve a wrapper függvény (__wrap előtag szimbólummal). Ezt egyébként akkor is lehet használni, ha még a függvény nincs definiálva. A forrásfájlók megtalálhatóak [itt](https://github.com/AdamK90/training-project-lab/tree/master/cmocka_test).
+
+A wrap függvény:
+
