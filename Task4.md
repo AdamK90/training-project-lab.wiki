@@ -68,5 +68,5 @@ Ez nálam nem tökéletesen működött, mert valamiért, ha a curl-ös hívást
     gcc test_github_commits.c github_commits_mod.c -Wl,--wrap=get_result -lcmocka -ljansson -lcurl -o test
 
 A futtatás eredménye pedig (a fent részletezett mellett további 2 teszt van a teszt forrásban):
-![CMocka Test Results](https://github.com/AdamK90/training-project-lab/blob/master/cmocka_test_results.png)
+![CMocka Test Results](https://github.com/AdamK90/training-project-lab/blob/master/cmocka_test_results)
 
