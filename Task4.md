@@ -4,11 +4,11 @@ Mivel a Klee használatához (Task5) egy C projektre volt szükségem, ezért ú
 
 ## Telepítés
 A telepítés a [dokumentáció](https://jansson.readthedocs.io/en/2.10/gettingstarted.html) alapján egyszerű volt, viszont, amiről nem ír, hogy beépítve támogatja a kódlefedettség ellenőrzést. Ehhez szükséges, hogy telepítve legyen a gcov / lcov páros és a gcc. A makefile-okat a következő módon kell legenerálni:
-    cmake -DJANSSON_COVERAGE=ON -DJANSSON_COVERALLS=ON -DCMAKE_BUILD_TYPE=Debug
+     cmake -DJANSSON_COVERAGE=ON -DJANSSON_COVERALLS=ON -DCMAKE_BUILD_TYPE=Debug
 Majd ezek után a leírt módon folytatni a telepítést:
-    make
+     make
 és még a kódlefedettség vizsgálatot is el kell végezni:
-    make coverage
+     make coverage
 Ekkor létrejön egy coverage nevű könyvtár a build mappában, amibe bele van generálva az lcov kimenetének a html változata. Ezt megnyitva az alábbi eredményt kaptam:
 ![GCov Jansson Summary](https://github.com/AdamK90/training-project-lab/blob/master/gcov_jansson_summary.png)
 Látszik, hogy jó a lefedettség, a függvények szinte 100%-os lefedettséggel rendelkeznek.
