@@ -16,7 +16,7 @@ http://klee.github.io/build-llvm34/
 ```C
 #include <jansson.h>
 #include <klee/klee.h>
-static int test_insert(int _int1)
+static int test_simple(int _int1)
 {
     json_t *array, *int1, *int2, *int3;
     int i;
@@ -38,7 +38,7 @@ int main(int argc, char *argv[]) {
     int _int1;
     klee_make_symbolic(&_int1, sizeof(_int1), "int1");
 
-    return test_insert(_int1);
+    return test_simple(_int1);
 }
 ```
 ## Teszt#1 futtatása
