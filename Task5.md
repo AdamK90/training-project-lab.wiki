@@ -18,7 +18,7 @@ http://klee.github.io/build-llvm34/
 #include <klee/klee.h>
 static int test_simple(int _int1)
 {
-    json_t *array, *int1, *int2, *int3;
+    json_t *array, *int1;
     int i;
 
     array = json_array();
@@ -26,8 +26,6 @@ static int test_simple(int _int1)
 
     if(json_integer_value(int1) != 100) {
         json_decref(int1);
-        json_decref(int2);
-        json_decref(int3);
         json_decref(array);
         return 1;
     }
