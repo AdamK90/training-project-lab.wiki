@@ -16,17 +16,13 @@ http://klee.github.io/build-llvm34/
 ```C
 #include <jansson.h>
 #include <klee/klee.h>
+
 static int test_simple(int _int1)
 {
-    json_t *array, *int1;
-    int i;
-
-    array = json_array();
+    json_t *int1; int i;
     int1 = json_integer(_int1);
-
     if(json_integer_value(int1) != 100) {
         json_decref(int1);
-        json_decref(array);
         return 1;
     }
     return 0;
