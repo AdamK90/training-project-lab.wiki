@@ -127,7 +127,8 @@ Végül ugyanitt a HttpHandleFile-nál tesztelem, hogy működik-e az ETag cache
 ```C++
 void HttpHandlerFileTest::testEtag() {
 	QByteArray smallData(256, '-');
-	{ QFile f(testPath + "/small"); f.open(QIODevice::WriteOnly); f.write(smallData); f.flush(); f.close(); }
+	{ QFile f(testPath + "/small"); f.open(QIODevice::WriteOnly);
+        f.write(smallData); f.flush(); f.close(); }
 	QCryptographicHash md5sum(QCryptographicHash::Md5);
 	md5sum.addData(smallData);
 	QByteArray etag = md5sum.result().toHex();
