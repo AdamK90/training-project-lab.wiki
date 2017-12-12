@@ -46,7 +46,8 @@ static void test_successful_get_first(void **state) {
 	expect_string(__wrap_get_result, user, "AdamK90");
 	expect_string(__wrap_get_result, repository, "training-project-lab");
 
-	const char *cjson = "[{\"sha\": \"2a779ce866d8207a4706e9c54d3e0032f6ee2821\",\"commit\":{\"message\":\"Add files via upload\"}}]";
+	const char *cjson = "[{\"sha\": \"2a779ce866d8207a4706e9c54d3e0032f6ee2821\",
+                             \"commit\":{\"message\":\"Add files via upload\"}}]";
 	char *json = (char*)malloc(strlen(cjson) + 1);
 	strcpy(json, cjson);
 	will_return(__wrap_get_result, json);
