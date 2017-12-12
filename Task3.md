@@ -133,7 +133,8 @@ void HttpHandlerFileTest::testEtag() {
 	md5sum.addData(smallData);
 	QByteArray etag = md5sum.result().toHex();
 	HttpHandlerFile handler(testPath);
-	QVERIFY(handler.handleRequest(createEtagRequest("GET", "/small", QByteArray(), "1.0", etag)));
+	QVERIFY(handler.handleRequest(createEtagRequest("GET",
+                                     "/small", QByteArray(), "1.0", etag)));
 	QVERIFY(response.startsWith("HTTP/1.0 304 Not Modified"));
 }
 ```
